@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "pnpm run build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "deploy",
+      "type": "shell",
+      "command": "scp out/${config:pluginname}.zip ${config:deckuser}@${config:deckip}:/tmp/ && ssh ${config:deckuser}@${config:deckip} -p ${config:deckport} 'echo ${config:deckpass} | sudo -S unzip -o /tmp/${config:pluginname}.zip -d ~/homebrew/plugins/ && sudo systemctl restart plugin_loader'",
+      "problemMatcher": [],
+      "dependsOn": "build"
+    },
+    {
+      "label": "restart-decky",
+      "type": "shell",
+      "command": "ssh ${config:deckuser}@${config:deckip} -p ${config:deckport} 'echo ${config:deckpass} | sudo -S systemctl restart plugin_loader'",
+      "problemMatcher": []
+    }
+  ]
+}

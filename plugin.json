@@ -1,0 +1,15 @@
+{
+  "name": "Decktator",
+  "author": "Jesus Gutierrez",
+  "flags": [
+    "root"
+  ],
+  "version": "1.0.0",
+  "description": "Time management for Steam Deck",
+  "publish": {
+    "tags": [
+      "utilities"
+    ],
+    "resourceLink": "https://github.com/gutierrezje/decktator"
+  }
+}
